@@ -150,7 +150,10 @@ jobs:
         env:
           IMAGE: ${{ steps.name.outputs.image }}
           DIGEST: ${{ steps.build.outputs.digest }}
-        run: cosign sign --yes "${IMAGE}@${DIGEST}"
+        run: |
+          # Rekor v1 has transient 5xx that outlast cosign's own retry; see docs/rekor-v2-migration.md.
+          retry() { for n in 1 2 3 4; do "$@" && return; [ "$n" = 4 ] && return 1; echo "::warning::signing failed (attempt $n/4), retrying in $((n * 30))s"; sleep $((n * 30)); done; }
+          retry cosign sign --yes "${IMAGE}@${DIGEST}"
 
       # The identity is this workflow; the workflow-repository claim pins the signature to the caller.
       - name: Verify the signature and the attestations
