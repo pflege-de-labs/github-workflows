@@ -7,6 +7,12 @@ permission a caller has to grant anew, is a major release.
 
 ## [Unreleased]
 
+### Fixed
+
+* `image-build`, `image-release`, `go-binaries`, `helm-release`: the cosign sign step retries up
+  to four times, because the public Rekor v1 log returns HTTP 500 on and off. See
+  [docs/rekor-v2-migration.md](docs/rekor-v2-migration.md) for the move to Rekor v2.
+
 ## [2.0.0] - 2026-11-17
 
 ### Changed
