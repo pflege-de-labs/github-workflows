@@ -89,6 +89,8 @@ jobs:
           CHARTS_DIR: ${{ inputs.charts-dir }}
           REGISTRY: ${{ steps.registry.outputs.registry }}
         run: |
+          # Rekor v1 has transient 5xx that outlast cosign's own retry; see docs/rekor-v2-migration.md.
+          retry() { for n in 1 2 3 4; do "$@" && return; [ "$n" = 4 ] && return 1; echo "::warning::signing failed (attempt $n/4), retrying in $((n * 30))s"; sleep $((n * 30)); done; }
           echo "$GH_TOKEN" | crane auth login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for chart in "$CHARTS_DIR"/*/Chart.yaml; do
             name=$(sed -n 's/^name: *//p' "$chart")
@@ -102,6 +104,6 @@ jobs:
                 --certificate-oidc-issuer https://token.actions.githubusercontent.com >/dev/null 2>&1; then
               echo "$name:$version is already signed"
             else
-              cosign sign --yes "$ref"
+              retry cosign sign --yes "$ref"
             fi
           done
