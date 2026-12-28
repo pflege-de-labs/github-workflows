@@ -7,6 +7,8 @@ permission a caller has to grant anew, is a major release.
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-28
+
 ### Fixed
 
 * `image-build`, `image-release`, `go-binaries`, `helm-release`: the cosign sign step retries up
