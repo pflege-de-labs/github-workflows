@@ -42,7 +42,7 @@ permissions:
 
 env:
   # Run directly rather than via upstream's upload_sbom action, whose entrypoint cannot report failure.
-  SCANNER_IMAGE: ghcr.io/secobserve/secobserve-scanners:2026_11@sha256:50bc35b114126bc3f166e7b87c1f853af6f3952d6499f75c207f7efd1d767d4b
+  SCANNER_IMAGE: ghcr.io/secobserve/secobserve-scanners:2026_12@sha256:ef0daf3c59952e486015fc257de9ef7b29588d29bdb82ff7430801a9c9f78e16
 
 jobs:
   secobserve:
